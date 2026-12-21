@@ -1,0 +1,45 @@
+# Every setting is optional: without this file qarauyl watches all containers that have
+# a restart policy, their logs, the disk and the memory.
+# Durations are written as 90s, 10m, 26h or 7d. Values below are the defaults,
+# except for [[backup]] and [[bot]], which are examples.
+
+language = "en"              # en or ru
+timezone = "UTC"             # for example Asia/Almaty
+server_name = ""             # put at the top of messages if you have several servers
+interval = "30s"             # how often to look
+remind_every = "12h"         # about problems that are still open
+
+[containers]
+include = []                 # names or patterns like "*-bot"; empty means every container with a restart policy
+exclude = []
+down_after = "1m"            # do not report shorter stops, such as an update
+loop_restarts = 3            # this many crashes...
+loop_window = "10m"          # ...in this time are a crash loop
+memory_percent = 90          # of the container's own limit, if it has one
+
+[logs]
+enabled = true
+ignore = []                  # regular expressions, for example ["NetworkError", "Timed out"]
+spike_min = 10               # fewer errors than this in 10 minutes are never "far more than usual"
+spike_factor = 5             # how many times more than usual is far more
+show_lines = true            # false: never quote logs in messages
+
+[host]
+disks = ["/data"]            # any path on the disk in question, as seen from inside the container
+disk_free_percent = 10
+memory_free_percent = 8
+
+# Copies of SQLite databases. The newest match is opened, checked for damage and its rows are counted.
+[[backup]]
+name = "shop"
+path = "/backups/shop/*.db"  # ** goes into subfolders; .gz is understood
+max_age = "26h"
+time = "mtime"               # "ctime" if copies are made with cp -a or cp -p, which keep the old date
+not_empty = ["users"]        # tables that must have rows
+shrink_percent = 50          # complain if a table lost this share of its rows since the last good copy
+
+# Telegram bots: are messages piling up unread? The token is read from the container's own environment.
+[[bot]]
+container = "shop-bot"
+token_env = "BOT_TOKEN"
+silent_for = "5m"
