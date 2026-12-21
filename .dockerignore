@@ -1,0 +1,6 @@
+.git
+.env
+qarauyl.toml
+tests
+**/__pycache__
+*.egg-info

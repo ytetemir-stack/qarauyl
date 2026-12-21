@@ -1,0 +1,28 @@
+services:
+  qarauyl:
+    build: .
+    image: qarauyl
+    container_name: qarauyl
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      QARAUYL_CONFIG: /etc/qarauyl.toml
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - ./qarauyl.toml:/etc/qarauyl.toml:ro
+      - qarauyl-data:/data
+      # Folders with database copies, as many as you need:
+      # - /root/shop-bot/backups:/backups/shop:ro
+    read_only: true
+    tmpfs: /tmp
+    cap_drop: [ALL]
+    cap_add: [DAC_READ_SEARCH] # to read copies that belong to other users
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 128m
+    cpus: 0.5
+    pids_limit: 50
+    logging:
+      options: { max-size: 5m, max-file: "2" }
+
+volumes:
+  qarauyl-data:
