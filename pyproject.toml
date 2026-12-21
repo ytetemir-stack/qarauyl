@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qarauyl"
+dynamic = ["version"]
+description = "A small watchman for a server with a few Dockerised bots: crashes, new errors, deaf Telegram bots, disk, memory and SQLite copies that really contain data. Zero dependencies."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Temirlan Yermukhan" }]
+requires-python = ">=3.11"
+keywords = ["docker", "monitoring", "telegram", "sqlite", "backup", "alerts", "self-hosted"]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff", "mypy"]
+
+[project.urls]
+Homepage = "https://github.com/ytetemir-stack/qarauyl"
+
+[project.scripts]
+qarauyl = "qarauyl.__main__:main"
+
+[tool.setuptools.dynamic]
+version = { attr = "qarauyl.__version__" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "tests"]
+
+[tool.mypy]
+strict = true
+files = ["src"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B"]
