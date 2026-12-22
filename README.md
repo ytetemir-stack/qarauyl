@@ -1,5 +1,7 @@
 # qarauyl
 
+![qarauyl writes on Telegram when a bot in Docker breaks](docs/media/cover-en.jpg)
+
 [Русская версия](README.ru.md)
 
 A small watchman for a server that runs a few bots in Docker. It writes to you on Telegram when something breaks, and answers its own message when it is fixed. *Qarauyl* (қарауыл) is Kazakh for "sentry".
@@ -28,6 +30,19 @@ It lasted 14 min.
 ```
 
 One container, no database, no web page, no open ports. Python standard library only. It takes 20–35 MB of memory and about 10 ms of processor time every 30 seconds.
+
+## Demo
+
+[![Watch the video (32 s)](docs/media/qarauyl-demo-en.gif)](docs/media/qarauyl-demo-en.mp4)
+
+[Watch the video (32 s)](docs/media/qarauyl-demo-en.mp4)
+
+<p>
+  <a href="docs/media/alerts-en.jpg"><img src="docs/media/alerts-en.jpg" width="49%" alt="Alerts about a bot that does not answer and an empty backup"></a>
+  <a href="docs/media/fixed-en.jpg"><img src="docs/media/fixed-en.jpg" width="49%" alt="Replies to the alerts after the problems are fixed"></a>
+</p>
+
+<sub>The messages were written by qarauyl itself, watching containers broken on purpose on a real Docker, with waiting times shortened in the settings. Telegram was a stand-in, the chat window is drawn, and some messages are left out. No real bots or tokens are shown. More screens: <a href="docs/media/ps-en.jpg">docker ps</a>, <a href="docs/media/status-en.jpg">/status</a>.</sub>
 
 ## Install
 
