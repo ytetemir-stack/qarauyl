@@ -1,5 +1,7 @@
 # qarauyl
 
+![qarauyl пишет в Telegram, когда ломается бот в Docker](docs/media/cover-ru.jpg)
+
 [English version](README.md)
 
 Небольшой сторож для сервера, на котором крутится несколько ботов в Docker. Пишет в Telegram, когда что-то сломалось, и отвечает на своё же сообщение, когда починилось. *Қарауыл* по-казахски «часовой».
@@ -28,6 +30,19 @@ shop.db открывается, но таблица users пустая.
 ```
 
 Один контейнер, без базы данных, веб-страницы и открытых портов. Только стандартная библиотека Python. Занимает 20–35 МБ памяти и около 10 мс процессора раз в 30 секунд.
+
+## Демо
+
+[![Смотреть видео (32 с)](docs/media/qarauyl-demo-ru.gif)](docs/media/qarauyl-demo-ru.mp4)
+
+[Смотреть видео (32 с)](docs/media/qarauyl-demo-ru.mp4)
+
+<p>
+  <a href="docs/media/alerts-ru.jpg"><img src="docs/media/alerts-ru.jpg" width="49%" alt="Сообщения о боте, который не отвечает, и о пустой копии"></a>
+  <a href="docs/media/fixed-ru.jpg"><img src="docs/media/fixed-ru.jpg" width="49%" alt="Ответы на эти сообщения после починки"></a>
+</p>
+
+<sub>Сообщения написал сам qarauyl: он следил за контейнерами, которые специально ломали на настоящем Docker, сроки ожидания в настройках сокращены. Telegram был подставной, окно чата нарисовано, часть сообщений опущена. Настоящих ботов и токенов в кадре нет. Ещё скрины: <a href="docs/media/ps-ru.jpg">docker ps</a>, <a href="docs/media/status-ru.jpg">/status</a>.</sub>
 
 ## Установка
 
