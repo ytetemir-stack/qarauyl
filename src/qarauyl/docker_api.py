@@ -80,7 +80,7 @@ class Docker:
     def events(self, since: float, until: float) -> list[dict[str, Any]]:
         """Container starts, deaths and manual stops between two moments (Docker keeps the last 256 events)."""
         filters = json.dumps({"type": ["container"], "event": ["start", "die", "oom", "stop"]})
-        body = self._get("/events", since=f"{since:.3f}", until=f"{until:.3f}", filters=filters)
+        body = self._get("/events", since=f"{since:.9f}", until=f"{until:.9f}", filters=filters)
         return [json.loads(line) for line in body.splitlines() if line.strip()]
 
     def logs(self, container: str, since: float = 0, tail: int = 5000) -> list[tuple[str, str]]:

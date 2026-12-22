@@ -12,6 +12,7 @@ log = logging.getLogger(__name__)
 def new_state() -> dict[str, Any]:
     return {
         "last_run": 0,
+        "events_until": 0,
         "counter": 0,
         "update_offset": 0,
         "incidents": {},

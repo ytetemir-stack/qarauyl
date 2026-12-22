@@ -60,12 +60,18 @@ def check(ctx: Context, docker: Docker) -> None:
 
 
 def _deaths(ctx: Context, docker: Docker) -> dict[str, list[dict[str, Any]]]:
-    """Events since the last run by container id. They hold exit codes that a restart wipes out."""
-    since = max(ctx.state["last_run"], ctx.now - 3600)
+    """New events by container id. They hold exit codes that a restart wipes out.
+
+    Read up to this moment, not to the beginning of the round: ``inspect`` waits while Docker cleans up after
+    a crash, so it may already count a restart whose event is newer than ``ctx.now``.
+    """
+    since = max(ctx.state["events_until"] or ctx.state["last_run"], ctx.now - 3600)
+    until = ctx.clock()
     result: dict[str, list[dict[str, Any]]] = {}
     try:
-        for event in docker.events(since, ctx.now):
+        for event in docker.events(since, until):
             result.setdefault(event["Actor"]["ID"], []).append(event)
+        ctx.state["events_until"] = until
     except DockerError:
         pass  # a socket proxy may forbid events; only the reasons get vaguer
     return result
