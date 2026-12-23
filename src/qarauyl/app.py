@@ -46,7 +46,7 @@ class Watchman:
     def look(self) -> Context:
         """Run the checks that are due."""
         now = self.clock()
-        ctx = Context(self.config, self.texts, self.state, now)
+        ctx = Context(self.config, self.texts, self.state, now, self.clock)
         docker = core.Finding(
             key="docker:",
             subject="docker",

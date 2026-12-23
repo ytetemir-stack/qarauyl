@@ -71,6 +71,23 @@ def test_single_crash_is_a_silent_note(world):
     assert world.telegram.sent[-1]["disable_notification"] is True
 
 
+def test_crash_while_looking_keeps_its_reason(world, monkeypatch):
+    world.docker.add("shop-bot")
+    world.pass_time(60)
+    inspect = world.docker.inspect
+
+    def slow_inspect(key):
+        """Docker answers only after it has cleaned up a container that died after the round began."""
+        monkeypatch.setattr(world.docker, "inspect", inspect)
+        world.now += 0.5
+        world.docker.crash("shop-bot", world.now, code=137, oom=True)
+        return inspect(key)
+
+    monkeypatch.setattr(world.docker, "inspect", slow_inspect)
+    (message,) = world.pass_time(600)
+    assert "crashed and restarted" in message and "lack of memory" in message
+
+
 def test_crash_loop_is_one_incident(world):
     world.docker.add("shop-bot")
     world.pass_time(60)
